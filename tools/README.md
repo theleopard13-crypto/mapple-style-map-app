@@ -8,6 +8,6 @@ Needs Python 3.13 with `pyarrow numpy shapely scipy requests pyshp`. Run everyth
 2. `roads.py 0 4` to `roads.py 3 4` (all of India's roads, about 6 GB read from Overture's public bucket), then `jaipur.py`.
 3. `other.py` with each of `div`, `place`, `water`, `green`, and `named.py` with each of `land_use`, `infrastructure`, `land`, `building`.
 4. `build.py nat`, then `build.py` with each city key in `ov.py`.
-5. `base.py`, then `pois.py`, then `streets.py`.
+5. `base.py`, then `pois.py`, then `clean_pois.py`, then `streets.py`.
 
 The Overture release is set at the top of `ov.py`.
