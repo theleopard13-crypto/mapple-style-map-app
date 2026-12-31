@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# installed packages and caches
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# raw downloads used to rebuild data/
+/raw/
+/ex/
+
+.DS_Store

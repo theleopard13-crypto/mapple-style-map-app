@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bindu Maps</title>
+<meta name="claude:search" content="Bindu Maps is an India-only map app drawn entirely as a dot matrix, in grey, black and orange. Search cities, villages, landmarks and DIGIPIN codes, get driving, two-wheeler and walking directions with a turn list and a drive preview, find fuel, food and hospitals nearby, and save places. An alternative to Mappls or Google Maps in a CMF by Nothing style.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@700..900,100&family=Familjen+Grotesk:wght@400..700&family=Noto+Sans+Devanagari:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="map" aria-label="Map of India">
+  <canvas id="dots"></canvas>
+  <canvas id="labels" tabindex="0" aria-label="Map. Arrow keys move it, plus and minus zoom, tap anywhere for a DIGIPIN."></canvas>
+</main>
+
+<section id="panel" aria-label="Search and directions">
+  <h1 class="sr">Bindu Maps</h1>
+  <form id="find" role="search">
+    <button type="button" id="lead" class="round plain" data-act="lead" aria-label="Search"></button>
+    <input id="q" type="text" placeholder="Search India or enter a DIGIPIN" autocomplete="off" spellcheck="false" aria-label="Search India or enter a DIGIPIN" enterkeyhint="search">
+    <button type="button" id="clear" class="round plain" data-act="clear" aria-label="Clear search" hidden></button>
+    <button type="button" id="go" class="round accent" data-act="open-dir" aria-label="Directions"></button>
+  </form>
+  <div id="sheet">
+    <button type="button" id="grip" data-act="grip" aria-label="Show or hide details" aria-expanded="true"><i></i></button>
+    <div id="body" aria-live="polite"></div>
+  </div>
+</section>
+
+<div id="tools">
+  <claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share>
+  <button type="button" id="locate" class="round" data-act="locate" aria-label="My location" hidden></button>
+  <button type="button" id="layers" class="round" data-act="layers" aria-label="Layers and map settings"></button>
+</div>
+
+<div id="zoom">
+  <button type="button" class="round" id="zin" data-act="zin" aria-label="Zoom in"></button>
+  <div id="dial" role="slider" tabindex="0" aria-label="Zoom" aria-valuemin="3" aria-valuemax="18" aria-valuenow="5"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="knob"></g></svg><b id="perdot"></b><span id="perunit"></span></div>
+  <button type="button" class="round" id="zout" data-act="zout" aria-label="Zoom out"></button>
+</div>
+
+<div id="hud" hidden></div>
+<div id="load" role="status"><i></i><span>Loading India</span></div>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
